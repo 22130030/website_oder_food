@@ -408,3 +408,46 @@
   .foods-grid { grid-template-columns: 1fr; }
 }
 
+
+.menu-pagination {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #f0d7ca;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), #ff7657);
+  border-color: transparent;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(244, 81, 57, 0.18);
+}
+
+.page-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), #ff7657);
+  border-color: transparent;
+  box-shadow: 0 10px 20px rgba(244, 81, 57, 0.18);
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
