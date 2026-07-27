@@ -804,3 +804,23 @@
   width: 100%;
   height: 44px;
 }
+
+.register-google-clean {
+  width: 100%;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.register-google-clean > div {
+  width: 400px !important;
+  max-width: 100% !important;
+}
+
+.register-google-clean iframe {
+  width: 400px !important;
+  max-width: 100% !important;
+  min-height: 44px !important;
+}
+

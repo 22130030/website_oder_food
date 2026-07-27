@@ -24,6 +24,8 @@ const RegisterPage = () => {
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -196,19 +198,17 @@ const RegisterPage = () => {
 
           {step === 'register' ? (
             <>
-              <div className="google-login-wrapper auth-google-top">
-                <div className="google-login-container">
-                  <GoogleLogin
-                    onSuccess={handleGoogleSuccess}
-                    onError={handleGoogleError}
-                    useOneTap={false}
-                    text="signup_with"
-                    shape="rectangular"
-                    locale="vi"
-                    width="320"
-                  />
-                </div>
-              </div>
+              <div className="register-google-clean auth-google-top">
+  <GoogleLogin
+    onSuccess={handleGoogleSuccess}
+    onError={handleGoogleError}
+    useOneTap={false}
+    text="signup_with"
+    shape="rectangular"
+    locale="vi"
+    width="500"
+  />
+</div>
 
               <div className="auth-divider">
                 <span>hoặc đăng ký bằng email</span>
@@ -268,7 +268,7 @@ const RegisterPage = () => {
                     <div className="input-shell">
                       <span className="input-icon">🔒</span>
                       <input
-                        type="password"
+                        type={showPassword ? 'text' : 'password'}
                         name="password"
                         placeholder="Nhập mật khẩu"
                         value={form.password}
@@ -276,6 +276,14 @@ const RegisterPage = () => {
                         required
                         minLength={6}
                       />
+                      <button
+      type="button"
+      className="password-toggle-btn"
+      onClick={() => setShowPassword((prev) => !prev)}
+      aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+    >
+      {showPassword ? '🙈' : '👁️'}
+    </button>
                     </div>
                   </div>
 
@@ -284,13 +292,21 @@ const RegisterPage = () => {
                     <div className="input-shell">
                       <span className="input-icon">✅</span>
                       <input
-                        type="password"
+                        type={showPasswordConfirm ? 'text' : 'password'}
                         name="passwordConfirm"
                         placeholder="Nhập lại mật khẩu"
                         value={form.passwordConfirm}
                         onChange={handleChange}
                         required
                       />
+                      <button
+      type="button"
+      className="password-toggle-btn"
+      onClick={() => setShowPasswordConfirm((prev) => !prev)}
+      aria-label={showPasswordConfirm ? 'Ẩn mật khẩu xác nhận' : 'Hiện mật khẩu xác nhận'}
+    >
+      {showPasswordConfirm ? '🙈' : '👁️'}
+    </button>
                     </div>
                   </div>
                 </div>

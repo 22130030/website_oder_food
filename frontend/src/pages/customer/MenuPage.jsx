@@ -47,6 +47,8 @@ const rightDecorations = [
   },
 ];
 
+const PAGE_SIZE = 6;
+
 const MenuPage = () => {
   const [foods, setFoods] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -58,6 +60,7 @@ const MenuPage = () => {
   const [onlyAvailable, setOnlyAvailable] = useState(true);
 
   const [loading, setLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const normalizeCategory = (category) => ({
     id: category.id ?? category.categoryId,
@@ -114,9 +117,11 @@ const MenuPage = () => {
 
       const data = Array.isArray(res.data) ? res.data : [];
       setFoods(data);
+      setCurrentPage(1);
     } catch (err) {
       console.error('Lỗi load món ăn:', err);
       setFoods([]);
+      setCurrentPage(1);
     } finally {
       setLoading(false);
     }
@@ -135,6 +140,7 @@ const MenuPage = () => {
 
   const handleSearch = (e) => {
     e.preventDefault();
+    setCurrentPage(1);
     loadFoods();
   };
 
@@ -144,11 +150,16 @@ const MenuPage = () => {
     setPriceRange('');
     setSort('default');
     setOnlyAvailable(true);
+    setCurrentPage(1);
 
     setTimeout(() => {
       loadFoods();
     }, 0);
   };
+
+  const totalPages = Math.ceil(foods.length / PAGE_SIZE);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const paginatedFoods = foods.slice(startIndex, startIndex + PAGE_SIZE);
 
   return (
     <div className="page-wrapper">
@@ -307,23 +318,62 @@ const MenuPage = () => {
                   <p>Thử thay đổi từ khóa hoặc bộ lọc khác.</p>
                 </div>
               ) : (
-                <div className="foods-grid">
-                  {foods.map((food) => {
-                    const mapped = {
-                      id: food.id,
-                      name: food.name,
-                      description: food.description,
-                      imageUrl: food.imageUrl,
-                      available: food.isAvailable ?? food.available,
-                      categoryName: food.categoryName ?? (food.category && food.category.name) ?? food.category,
-                      price: food.discountPrice ? food.discountPrice : food.price,
-                      rating: food.avgRating ?? food.rating,
-                      reviewCount: food.totalReviews ?? 0,
-                    };
+                <>
+                  <div className="foods-grid">
+                    {paginatedFoods.map((food) => {
+                      const mapped = {
+                        id: food.id,
+                        name: food.name,
+                        description: food.description,
+                        imageUrl: food.imageUrl,
+                        available: food.isAvailable ?? food.available,
+                        categoryName: food.categoryName ?? (food.category && food.category.name) ?? food.category,
+                        price: food.discountPrice ? food.discountPrice : food.price,
+                        rating: food.avgRating ?? food.rating,
+                        reviewCount: food.totalReviews ?? 0,
+                      };
 
-                    return <FoodCard key={food.id} food={mapped} />;
-                  })}
-                </div>
+                      return <FoodCard key={food.id} food={mapped} />;
+                    })}
+                  </div>
+
+                  {totalPages > 1 && (
+                    <div className="menu-pagination">
+                      <button
+                        type="button"
+                        className="page-btn"
+                        disabled={currentPage === 1}
+                        onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                      >
+                        Trước
+                      </button>
+
+                      {Array.from({ length: totalPages }, (_, index) => {
+                        const page = index + 1;
+
+                        return (
+                          <button
+                            key={page}
+                            type="button"
+                            className={`page-btn ${currentPage === page ? 'active' : ''}`}
+                            onClick={() => setCurrentPage(page)}
+                          >
+                            {page}
+                          </button>
+                        );
+                      })}
+
+                      <button
+                        type="button"
+                        className="page-btn"
+                        disabled={currentPage === totalPages}
+                        onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                      >
+                        Sau
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </main>
           </div>
